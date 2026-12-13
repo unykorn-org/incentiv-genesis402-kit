@@ -22,6 +22,28 @@
 
 ---
 
+## Live Mainnet Deployment & Bazaar Verification
+
+103 endpoints across three production hosts are live on Incentiv Mainnet (`eip155:24101`) and indexed on the Incentiv x402 Bazaar ([`https://x402.incentiv.io/discovery/resources`](https://x402.incentiv.io/discovery/resources)):
+
+| Host | Live Bazaar Listings | `payTo` Address | Discovery & Identity Endpoints |
+|---|---|---|---|
+| [`https://twin.unykorn.org`](https://twin.unykorn.org) | `3` (`/v1/chat/completions`, `/hash-sha256`, `/check/address`; 375 routes Incentiv-enabled) | `0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3` | `/.well-known/x402-incentiv` |
+| [`https://incentiv.genesis402.com`](https://incentiv.genesis402.com) | `50 / 50` Incentiv-native endpoints | `0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9` | `/.well-known/x402-incentiv`, `/.well-known/agent-card.json`, `/.well-known/agent-registration.json` (ERC-8004 `#95721`) |
+| [`https://incentiv.digitalgiant.xyz`](https://incentiv.digitalgiant.xyz) | `50 / 50` Incentiv-native endpoints | `0x96c3153f5fAeAD667059d1cDf162a7fE1dcAA226` | `/.well-known/x402-incentiv`, `/.well-known/agent-card.json`, `/.well-known/agent-registration.json` (ERC-8004 `#95721`) |
+
+### Verified On-Chain Mainnet Proofs
+
+- **Live LLM Inference (`incentiv-eoa-tx`, `POST https://twin.unykorn.org/v1/chat/completions`, `0.002000 USDC`):** [`0x171c7599e1957acfc0c399e8c1f07f5b3df11c9692bed3cb8a46aaaf2199754c`](https://explorer.incentiv.io/tx/0x171c7599e1957acfc0c399e8c1f07f5b3df11c9692bed3cb8a46aaaf2199754c)
+- **Live Smart Account Gasless USDC-Paymaster Settlement (`incentiv-userop`, `POST https://incentiv.genesis402.com/incentiv/aa/derive-smart-account`, `gas_fee_usdc: 0.026000`):**
+  - `userOpHash`: `0xdc506072b87ddc4bcb50fcca8d9776bba8e98854eee2b1ffbbc717a60beef4bb`
+  - On-chain tx: [`0x0ce403cbb112c3fac353039ca7dfa44d3328539732893651ad435f808a561395`](https://explorer.incentiv.io/tx/0x0ce403cbb112c3fac353039ca7dfa44d3328539732893651ad435f808a561395)
+- **Verified Partner Test & Settlement Wallets:**
+  - Buyer EOA: `0x7d9a65d06dcc435a52D5880C6310Bd6E96c156DB`
+  - Buyer Smart Account (ERC-4337): `0xa25adE464ad001faddfBF38EA3ba668177Beda9b`
+
+---
+
 ## Quickstart
 
 ```bash
