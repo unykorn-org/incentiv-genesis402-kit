@@ -1,0 +1,20 @@
+{
+  "name": "incentiv-genesis402-kit",
+  "version": "1.0.0",
+  "description": "Non-custodial Incentiv Mainnet (eip155:24101) client SDK and examples for Genesis402 x402 APIs and inference",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "test": "node --test test/kit.test.mjs",
+    "check": "node examples/check-lane.mjs",
+    "demo:chat": "node examples/inference-chat.mjs",
+    "demo:llm": "node examples/inference-llm.mjs",
+    "demo:userop-dryrun": "node examples/inference-chat.mjs --scheme userop --dry-run"
+  },
+  "dependencies": {
+    "viem": "2.58.10"
+  }
+}
