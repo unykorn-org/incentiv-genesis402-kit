@@ -77,6 +77,32 @@ Or pass `--owner 0xYourAddress` with `--scheme userop --dry-run` to inspect dete
 
 ---
 
+## One-Command MCP Server (`incentiv-x402-mcp`)
+
+Any MCP-compatible agent client (Claude Desktop, Cursor, Antigravity, OpenClaw) can discover, quote, inspect ERC-4337 Smart Accounts, and pay for Incentiv x402 endpoints with a `0.10 USDC` hard per-call cap:
+
+```json
+{
+  "mcpServers": {
+    "incentiv-x402": {
+      "command": "npx",
+      "args": ["--yes", "github:unykorn-org/incentiv-genesis402-kit"],
+      "env": {
+        "INCENTIV_PRIVATE_KEY": "0x..."
+      }
+    }
+  }
+}
+```
+
+Tools exposed:
+- `incentiv_list_endpoints`: Filter the live Incentiv x402 Bazaar (`twin.unykorn.org`, `incentiv.genesis402.com`, `incentiv.digitalgiant.xyz`) by host, scheme, or keyword.
+- `incentiv_quote_endpoint`: Read-only `402` quote with exact integer atomic and decimal USDC pricing.
+- `incentiv_smart_account_status`: Deterministic ERC-4337 Smart Account derivation plus live `USDC`, `CENT`, and deployment checks.
+- `incentiv_call_endpoint`: Non-custodial `incentiv-eoa-tx` call capped at `<= 0.10 USDC` (`INCENTIV_PRIVATE_KEY` optional; leave unset for read-only discovery and quoting).
+
+---
+
 ## Package Structure
 
 | Path | Purpose |

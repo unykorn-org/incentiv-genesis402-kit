@@ -3,12 +3,16 @@
   "version": "1.0.0",
   "description": "Non-custodial Incentiv Mainnet (eip155:24101) client SDK and examples for Genesis402 x402 APIs and inference",
   "type": "module",
+  "bin": {
+    "incentiv-x402-mcp": "./bin/incentiv-x402-mcp.mjs"
+  },
   "license": "MIT",
   "engines": {
     "node": ">=22.18.0"
   },
   "scripts": {
-    "test": "node --test test/kit.test.mjs",
+    "test": "node --test test/kit.test.mjs test/mcp.test.mjs",
+    "mcp": "node bin/incentiv-x402-mcp.mjs",
     "check": "node examples/check-lane.mjs",
     "demo:chat": "node examples/inference-chat.mjs",
     "demo:llm": "node examples/inference-llm.mjs",
