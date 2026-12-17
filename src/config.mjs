@@ -76,23 +76,23 @@ export function sameAddress(a, b) {
 }
 
 /**
- * Addresses permanently barred from receiving Incentiv payments (aligned with
- * FTHTrading/unykorn-8004-quantum-identity src/birth.js DENIED_OWNERS).
+ * Vault/ERC-8004 owner wallet isolated from merchant payTo settlement.
  */
-export const DENIED_PAYTO_ADDRESSES = Object.freeze([
+export const VAULT_NON_PAYTO_DENYLIST = Object.freeze([
   '0xfcc1d28ad797d65cddb2a7219c5be6b062653cb3'
 ]);
 
 /**
- * Fail closed if a payTo address matches any deny-listed compromised address.
+ * Fail closed if a payTo address matches any Vault/ERC-8004 owner wallet
+ * isolated from merchant payTo settlement.
  */
 export function assertAllowedPayTo(payTo) {
   const addr = String(payTo || '').trim();
   if (!ADDR_RE.test(addr)) {
     throw new Error(`Malformed payTo address: ${payTo}`);
   }
-  if (DENIED_PAYTO_ADDRESSES.includes(addr.toLowerCase())) {
-    throw new Error(`refuse_denied_payto: recipient ${addr} is on the compromised-address deny-list`);
+  if (VAULT_NON_PAYTO_DENYLIST.includes(addr.toLowerCase())) {
+    throw new Error(`refuse_denied_payto: recipient ${addr} is a Vault/ERC-8004 owner wallet isolated from merchant payTo settlement`);
   }
   return addr;
 }

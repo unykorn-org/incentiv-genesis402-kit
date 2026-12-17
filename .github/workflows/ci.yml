@@ -22,6 +22,6 @@ jobs:
       - name: Guard against deny-listed payTo regressions
         run: |
           if grep -rni "0xfcc1d28ad797d65cddb2a7219c5be6b062653cb3" docs/ catalog/ examples/ ; then
-            echo "ERROR: Compromised payTo address found in docs, catalog, or examples"
+            echo "ERROR: Vault/ERC-8004 owner wallet address found in docs, catalog, or examples"
             exit 1
           fi
