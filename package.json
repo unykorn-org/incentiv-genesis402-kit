@@ -11,12 +11,13 @@
     "node": ">=22.18.0"
   },
   "scripts": {
-    "test": "node --test test/kit.test.mjs test/mcp.test.mjs",
+    "test": "node --test test/kit.test.mjs test/mcp.test.mjs test/pq-and-safety.test.mjs",
     "mcp": "node bin/incentiv-x402-mcp.mjs",
     "check": "node examples/check-lane.mjs",
     "demo:chat": "node examples/inference-chat.mjs",
     "demo:llm": "node examples/inference-llm.mjs",
-    "demo:userop-dryrun": "node examples/inference-chat.mjs --scheme userop --dry-run"
+    "demo:userop-dryrun": "node examples/inference-chat.mjs --scheme userop --dry-run",
+    "demo:pq-check": "node examples/verify-pq-keys.mjs"
   },
   "dependencies": {
     "viem": "2.58.10"

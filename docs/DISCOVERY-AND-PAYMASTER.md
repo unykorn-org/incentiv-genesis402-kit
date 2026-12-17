@@ -23,7 +23,7 @@ For a resource server to appear in Incentiv's discovery index (`https://x402.inc
   {
     "network": "eip155:24101",
     "payTo": [
-      "0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3"
+      "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9"
     ]
   }
   ```

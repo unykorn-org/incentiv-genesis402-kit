@@ -74,3 +74,25 @@ export function formatCentWei(wei) {
 export function sameAddress(a, b) {
   return typeof a === 'string' && typeof b === 'string' && a.toLowerCase() === b.toLowerCase();
 }
+
+/**
+ * Addresses permanently barred from receiving Incentiv payments (aligned with
+ * FTHTrading/unykorn-8004-quantum-identity src/birth.js DENIED_OWNERS).
+ */
+export const DENIED_PAYTO_ADDRESSES = Object.freeze([
+  '0xfcc1d28ad797d65cddb2a7219c5be6b062653cb3'
+]);
+
+/**
+ * Fail closed if a payTo address matches any deny-listed compromised address.
+ */
+export function assertAllowedPayTo(payTo) {
+  const addr = String(payTo || '').trim();
+  if (!ADDR_RE.test(addr)) {
+    throw new Error(`Malformed payTo address: ${payTo}`);
+  }
+  if (DENIED_PAYTO_ADDRESSES.includes(addr.toLowerCase())) {
+    throw new Error(`refuse_denied_payto: recipient ${addr} is on the compromised-address deny-list`);
+  }
+  return addr;
+}

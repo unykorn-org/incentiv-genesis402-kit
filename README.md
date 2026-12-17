@@ -18,7 +18,7 @@
 | **Unified Token Paymaster** | `0x43000f785EB43BcB4961C5c70276eD00e088972c` |
 | **Official Bridge** | [https://bridge.incentiv.io](https://bridge.incentiv.io) |
 | **Genesis402 Rail** | [https://twin.unykorn.org](https://twin.unykorn.org) (375 of 380 routes configured for Incentiv) |
-| **Genesis402 `payTo`** | `0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3` |
+| **Genesis402 `payTo`** | `0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9` |
 
 ---
 
@@ -28,7 +28,7 @@
 
 | Host | Live Bazaar Listings | `payTo` Address | Discovery & Identity Endpoints |
 |---|---|---|---|
-| [`https://twin.unykorn.org`](https://twin.unykorn.org) | `3` (`/v1/chat/completions`, `/hash-sha256`, `/check/address`; 375 routes Incentiv-enabled) | `0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3` | `/.well-known/x402-incentiv` |
+| [`https://twin.unykorn.org`](https://twin.unykorn.org) | `3` (`/v1/chat/completions`, `/hash-sha256`, `/check/address`; 375 routes Incentiv-enabled) | `0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9` | `/.well-known/x402-incentiv` |
 | [`https://incentiv.genesis402.com`](https://incentiv.genesis402.com) | `50 / 50` Incentiv-native endpoints | `0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9` | `/.well-known/x402-incentiv`, `/.well-known/agent-card.json`, `/.well-known/agent-registration.json` (ERC-8004 `#95721`) |
 | [`https://incentiv.digitalgiant.xyz`](https://incentiv.digitalgiant.xyz) | `50 / 50` Incentiv-native endpoints | `0x96c3153f5fAeAD667059d1cDf162a7fE1dcAA226` | `/.well-known/x402-incentiv`, `/.well-known/agent-card.json`, `/.well-known/agent-registration.json` (ERC-8004 `#95721`) |
 
@@ -100,6 +100,17 @@ Tools exposed:
 - `incentiv_quote_endpoint`: Read-only `402` quote with exact integer atomic and decimal USDC pricing.
 - `incentiv_smart_account_status`: Deterministic ERC-4337 Smart Account derivation plus live `USDC`, `CENT`, and deployment checks.
 - `incentiv_call_endpoint`: Non-custodial `incentiv-eoa-tx` call capped at `<= 0.10 USDC` (`INCENTIV_PRIVATE_KEY` optional; leave unset for read-only discovery and quoting).
+
+---
+
+## Post-Quantum (`ML-DSA-87 + Ed25519`) & `payTo` Guardrails
+
+- **Client-side compromised-address deny-list (`assertAllowedPayTo`):** Both `incentiv-eoa-tx` and `incentiv-userop` builders enforce `DENIED_PAYTO_ADDRESSES` (`0xfcc1d28ad797d65cddb2a7219c5be6b062653cb3`, aligned with `FTHTrading/unykorn-8004-quantum-identity` `DENIED_OWNERS`) and fail closed before building calldata or signing if any 402 quote targets a barred recipient.
+- **Post-quantum dual-sign keyset verification (`npm run demo:pq-check`):** `src/pq-receipt.mjs` fetches and validates the live `sha512-mldsa87-ed25519` public keyset (`32`-byte Ed25519 + `2592`-byte FIPS 204 ML-DSA-87) published on `https://rail-v2.unykorn.org/receipts/pq-keys`.
+
+```bash
+npm run demo:pq-check
+```
 
 ---
 
