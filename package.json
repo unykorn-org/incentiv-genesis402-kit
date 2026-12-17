@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Non-custodial Incentiv Mainnet (eip155:24101) client SDK and examples for Genesis402 x402 APIs and inference",
   "type": "module",
+  "main": "./src/index.mjs",
   "bin": {
     "incentiv-x402-mcp": "./bin/incentiv-x402-mcp.mjs"
   },
@@ -20,6 +21,9 @@
     "demo:pq-check": "node examples/verify-pq-keys.mjs"
   },
   "dependencies": {
+    "@noble/curves": "2.0.1",
+    "@noble/hashes": "2.0.1",
+    "@noble/post-quantum": "0.8.0",
     "viem": "2.58.10"
   }
 }

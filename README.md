@@ -105,8 +105,8 @@ Tools exposed:
 
 ## Post-Quantum (`ML-DSA-87 + Ed25519`) & `payTo` Guardrails
 
-- **Client-side compromised-address deny-list (`assertAllowedPayTo`):** Both `incentiv-eoa-tx` and `incentiv-userop` builders enforce `DENIED_PAYTO_ADDRESSES` (`0xfcc1d28ad797d65cddb2a7219c5be6b062653cb3`, aligned with `FTHTrading/unykorn-8004-quantum-identity` `DENIED_OWNERS`) and fail closed before building calldata or signing if any 402 quote targets a barred recipient.
-- **Post-quantum dual-sign keyset verification (`npm run demo:pq-check`):** `src/pq-receipt.mjs` fetches and validates the live `sha512-mldsa87-ed25519` public keyset (`32`-byte Ed25519 + `2592`-byte FIPS 204 ML-DSA-87) published on `https://rail-v2.unykorn.org/receipts/pq-keys`.
+- **Client-side non-payTo Vault deny-list (`assertAllowedPayTo`):** Both `incentiv-eoa-tx` and `incentiv-userop` builders enforce `VAULT_NON_PAYTO_DENYLIST` (`0xfcc1d28ad797d65cddb2a7219c5be6b062653cb3`, Vault/ERC-8004 owner wallet isolated from merchant payTo settlement) and fail closed before building calldata or signing if any 402 quote targets a barred recipient.
+- **Post-quantum dual-sign verification (`npm run demo:pq-check`):** `src/pq-receipt.mjs` fetches and validates the live `sha512-mldsa87-ed25519` public keysets across all 4 origins (`32`-byte Ed25519 + `2592`-byte FIPS 204 ML-DSA-87), cryptographically recomputes `SHA-512("UNYKORN-V2/KEYFP\0" || edPk || mlPk)`, and exports `verifyPqReceipt` for full ADR-0014 `ML-DSA-87 + Ed25519` attestation verification.
 
 ```bash
 npm run demo:pq-check
