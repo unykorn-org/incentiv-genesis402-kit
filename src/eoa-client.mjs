@@ -1,5 +1,5 @@
 import { encodeFunctionData, parseAbi } from 'viem';
-import { INCENTIV, ADDR_RE, parseAtomicString, formatUsdcAtomic, sameAddress } from './config.mjs';
+import { INCENTIV, ADDR_RE, parseAtomicString, formatUsdcAtomic, sameAddress, assertAllowedPayTo } from './config.mjs';
 
 const ERC20_TRANSFER_ABI = parseAbi(['function transfer(address to, uint256 amount) returns (bool)']);
 
@@ -44,6 +44,7 @@ export function selectIncentivOffer(challenge, scheme, maxUsdcAtomic) {
   if (!ADDR_RE.test(String(offer.payTo || ''))) {
     throw new Error(`Malformed payTo address in 402 offer: ${offer.payTo}`);
   }
+  assertAllowedPayTo(offer.payTo);
   const amountAtomic = parseAtomicString(offer.amount, 'offer.amount');
   const cap = BigInt(maxUsdcAtomic);
   if (amountAtomic > cap) {

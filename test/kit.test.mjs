@@ -7,7 +7,7 @@ import { INCENTIV, parseUsdcAtomic, formatUsdcAtomic, formatCentWei } from '../s
 import { buildDeadlineMarkerAddress, callWithIncentivEoa } from '../src/eoa-client.mjs';
 import { buildPaymentBatchCallData, buildUserOpPlan, computePaymentNonceKey, computeUserOpHash } from '../src/userop-client.mjs';
 
-const PAYTO = '0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3';
+const PAYTO = '0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9';
 
 test('integer BigInt USDC and CENT formatting avoids floating point errors', () => {
   assert.equal(parseUsdcAtomic('0.002'), 2000n);

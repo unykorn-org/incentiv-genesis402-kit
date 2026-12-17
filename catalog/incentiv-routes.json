@@ -4,7 +4,7 @@
  "method": "Unpaid request to every route listed in https://twin.unykorn.org/.well-known/x402; 402 challenge parsed; Incentiv entry checked for network, asset, payTo, scheme, amount (= Base amount = price x 10^6) and maxTimeoutSeconds <= 300. Nothing paid. A paid 402->200 run per route has NOT been done.",
  "network": "eip155:24101",
  "asset": "0x16e43840d8D79896A389a3De85aB0B0210C05685",
- "payTo": "0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3",
+ "payTo": "0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9",
  "scheme": "incentiv-eoa-tx",
  "routes_total": 380,
  "routes_with_correct_incentiv_offer": 375,

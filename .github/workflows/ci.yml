@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  test-and-dryrun:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - run: npm run demo:chat -- --dry-run
+      - run: npm run demo:userop-dryrun
+      - name: Guard against deny-listed payTo regressions
+        run: |
+          if grep -rni "0xfcc1d28ad797d65cddb2a7219c5be6b062653cb3" docs/ catalog/ examples/ ; then
+            echo "ERROR: Compromised payTo address found in docs, catalog, or examples"
+            exit 1
+          fi

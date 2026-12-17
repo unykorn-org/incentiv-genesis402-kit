@@ -10,7 +10,7 @@ import {
   parseAbi,
   toHex
 } from 'viem';
-import { INCENTIV, ADDR_RE, formatUsdcAtomic } from './config.mjs';
+import { INCENTIV, ADDR_RE, formatUsdcAtomic, assertAllowedPayTo } from './config.mjs';
 import { rpcCall } from './eoa-client.mjs';
 
 const FACTORY_ABI = parseAbi([
@@ -52,6 +52,7 @@ export function computePaymentNonceKey(paymentId, validUntil) {
  * With `paymasterFeeAtomic > 0n`, prepends the USDC gas transfer to Incentiv's Unified Token Paymaster.
  */
 export function buildPaymentBatchCallData({ payTo, amountAtomic, paymasterFeeAtomic = 0n, paymaster = INCENTIV.paymaster, usdc = INCENTIV.usdc }) {
+  assertAllowedPayTo(payTo);
   const amt = BigInt(amountAtomic);
   const fee = BigInt(paymasterFeeAtomic);
   if (amt <= 0n) throw new Error('Payment amount must be positive');
