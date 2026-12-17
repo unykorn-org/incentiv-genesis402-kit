@@ -1,8 +1,13 @@
-import { DEFAULT_PQ_KEYS_URL, fetchPqKeyset } from '../src/pq-receipt.mjs';
+import { ALL_PQ_KEYS_URLS, fetchAllPqKeysets, fetchPqKeyset } from '../src/pq-receipt.mjs';
 
-const url = process.argv.includes('--url')
+const explicitUrl = process.argv.includes('--url')
   ? process.argv[process.argv.indexOf('--url') + 1]
-  : (process.env.PQ_KEYS_URL || DEFAULT_PQ_KEYS_URL);
+  : process.env.PQ_KEYS_URL;
 
-const verified = await fetchPqKeyset(url);
-console.log(JSON.stringify({ url, ...verified }, null, 2));
+if (explicitUrl) {
+  const verified = await fetchPqKeyset(explicitUrl);
+  console.log(JSON.stringify({ url: explicitUrl, ...verified }, null, 2));
+} else {
+  const summary = await fetchAllPqKeysets(ALL_PQ_KEYS_URLS);
+  console.log(JSON.stringify(summary, null, 2));
+}

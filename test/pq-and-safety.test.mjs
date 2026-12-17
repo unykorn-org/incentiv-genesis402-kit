@@ -4,11 +4,13 @@ import { INCENTIV, assertAllowedPayTo, DENIED_PAYTO_ADDRESSES } from '../src/con
 import { callWithIncentivEoa, selectIncentivOffer } from '../src/eoa-client.mjs';
 import { buildPaymentBatchCallData, buildUserOpPlan } from '../src/userop-client.mjs';
 import {
+  ALL_PQ_KEYS_URLS,
   EXPECTED_PQ_SUITE,
   ED25519_PUBKEY_BYTES,
   MLDSA87_PUBKEY_BYTES,
   validatePqKeyset,
-  fetchPqKeyset
+  fetchPqKeyset,
+  fetchAllPqKeysets
 } from '../src/pq-receipt.mjs';
 
 const DENIED_ADDR = '0xFCc1D28Ad797d65CDDb2A7219c5BE6B062653cb3';
@@ -86,4 +88,13 @@ test('validatePqKeyset validates exact 32B Ed25519 + 2592B ML-DSA-87 sha512-mlds
 
   const fetched = await fetchPqKeyset('https://mock.local/receipts/pq-keys', async () => new Response(JSON.stringify(valid), { status: 200 }));
   assert.equal(fetched.suite, EXPECTED_PQ_SUITE);
+
+  assert.equal(ALL_PQ_KEYS_URLS.length, 4);
+  const all = await fetchAllPqKeysets(ALL_PQ_KEYS_URLS, async () => new Response(JSON.stringify({
+    ...valid,
+    key_fingerprint: 'cc'.repeat(64)
+  }), { status: 200 }));
+  assert.equal(all.ok, true);
+  assert.equal(all.originsChecked, 4);
+  assert.equal(all.origins[0].keyFingerprint, 'cc'.repeat(64));
 });
