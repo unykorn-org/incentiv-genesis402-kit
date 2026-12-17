@@ -4,6 +4,12 @@ export const EXPECTED_PQ_SUITE = 'sha512-mldsa87-ed25519';
 export const ED25519_PUBKEY_BYTES = 32;
 export const MLDSA87_PUBKEY_BYTES = 2592;
 export const DEFAULT_PQ_KEYS_URL = 'https://rail-v2.unykorn.org/receipts/pq-keys';
+export const ALL_PQ_KEYS_URLS = Object.freeze([
+  'https://twin.unykorn.org/receipts/pq-keys',
+  'https://rail-v2.unykorn.org/receipts/pq-keys',
+  'https://incentiv.genesis402.com/receipts/pq-keys',
+  'https://incentiv.digitalgiant.xyz/receipts/pq-keys'
+]);
 
 function isExactHexBytes(hex, bytes) {
   if (typeof hex !== 'string') return false;
@@ -42,6 +48,7 @@ export function validatePqKeyset(keyset) {
     ok: true,
     type: keyset.type,
     suite: keyset.suite,
+    ...(keyset.key_fingerprint ? { keyFingerprint: String(keyset.key_fingerprint).toLowerCase() } : {}),
     ed25519Bytes: ED25519_PUBKEY_BYTES,
     mldsa87Bytes: MLDSA87_PUBKEY_BYTES,
     ed25519Hex: keyset.ed25519_hex.startsWith('0x') ? keyset.ed25519_hex.slice(2).toLowerCase() : keyset.ed25519_hex.toLowerCase(),
@@ -59,4 +66,21 @@ export async function fetchPqKeyset(url = DEFAULT_PQ_KEYS_URL, fetchImpl = fetch
   }
   const json = await res.json();
   return validatePqKeyset(json);
+}
+
+/**
+ * Fetch and validate PQ keysets across multiple x402 origins (defaults to all 4 Genesis402 + Incentiv origins).
+ */
+export async function fetchAllPqKeysets(urls = ALL_PQ_KEYS_URLS, fetchImpl = fetch) {
+  const results = [];
+  for (const url of urls) {
+    const verified = await fetchPqKeyset(url, fetchImpl);
+    results.push({ url, ...verified });
+  }
+  return {
+    ok: true,
+    suite: EXPECTED_PQ_SUITE,
+    originsChecked: results.length,
+    origins: results
+  };
 }
