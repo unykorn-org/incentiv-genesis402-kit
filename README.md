@@ -17,20 +17,20 @@
 | **Incentiv Account Factory** | `0xfED842F3C1d054361A840AE863C0b72db5CB2a32` |
 | **Unified Token Paymaster** | `0x43000f785EB43BcB4961C5c70276eD00e088972c` |
 | **Official Bridge** | [https://bridge.incentiv.io](https://bridge.incentiv.io) |
-| **Genesis402 Rail** | [https://twin.unykorn.org](https://twin.unykorn.org) (375 of 380 routes configured for Incentiv) |
+| **Genesis402 Rail** | [https://twin.unykorn.org](https://twin.unykorn.org) (372 of 377 routes offer Incentiv payment, read 22 December 2026) |
 | **Genesis402 `payTo`** | `0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9` |
 
 ---
 
 ## Live Mainnet Deployment & Bazaar Verification
 
-103 endpoints across three production hosts are live on Incentiv Mainnet (`eip155:24101`) and indexed on the Incentiv x402 Bazaar ([`https://x402.incentiv.io/discovery/resources`](https://x402.incentiv.io/discovery/resources)):
+100 endpoints on two Incentiv-native hosts, plus routes on `twin.unykorn.org`, take payment on Incentiv Mainnet (`eip155:24101`). 100 of our listings are in the Incentiv x402 Bazaar as read on 22 December 2026 ([`https://x402.incentiv.io/discovery/resources`](https://x402.incentiv.io/discovery/resources)):
 
-| Host | Live Bazaar Listings | `payTo` Address | Discovery & Identity Endpoints |
+| Host | Endpoints | `payTo` Address | Discovery & Identity Endpoints |
 |---|---|---|---|
-| [`https://twin.unykorn.org`](https://twin.unykorn.org) | `3` (`/v1/chat/completions`, `/hash-sha256`, `/check/address`; 375 routes Incentiv-enabled) | `0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9` | `/.well-known/x402-incentiv` |
-| [`https://incentiv.genesis402.com`](https://incentiv.genesis402.com) | `50 / 50` Incentiv-native endpoints | `0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9` | `/.well-known/x402-incentiv`, `/.well-known/agent-card.json`, `/.well-known/agent-registration.json` (ERC-8004 `#95721`) |
-| [`https://incentiv.digitalgiant.xyz`](https://incentiv.digitalgiant.xyz) | `50 / 50` Incentiv-native endpoints | `0x96c3153f5fAeAD667059d1cDf162a7fE1dcAA226` | `/.well-known/x402-incentiv`, `/.well-known/agent-card.json`, `/.well-known/agent-registration.json` (ERC-8004 `#95721`) |
+| [`https://twin.unykorn.org`](https://twin.unykorn.org) | 372 routes offer Incentiv payment; `1` listed | `0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9` | `/.well-known/x402-incentiv` |
+| [`https://incentiv.genesis402.com`](https://incentiv.genesis402.com) | 50 Incentiv-native endpoints; `49` listed | `0x8F6DB4e660c37A60dbeDED5D7Bf1716B9468f4b9` | `/.well-known/x402-incentiv`, `/.well-known/agent-card.json`, `/.well-known/agent-registration.json` (ERC-8004 `#95721`) |
+| [`https://incentiv.digitalgiant.xyz`](https://incentiv.digitalgiant.xyz) | 50 Incentiv-native endpoints; `50` listed | `0x96c3153f5fAeAD667059d1cDf162a7fE1dcAA226` | `/.well-known/x402-incentiv`, `/.well-known/agent-card.json`, `/.well-known/agent-registration.json` (ERC-8004 `#95721`) |
 
 ### Verified On-Chain Mainnet Proofs
 
