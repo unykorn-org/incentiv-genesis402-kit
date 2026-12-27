@@ -7,7 +7,7 @@
   "bin": {
     "incentiv-x402-mcp": "./bin/incentiv-x402-mcp.mjs"
   },
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "engines": {
     "node": ">=22.18.0"
   },
